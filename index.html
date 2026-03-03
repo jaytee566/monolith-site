@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monolith Capital Management — AI-Native Multi-Strategy Hedge Fund</title>
+
+<!-- SEO Meta -->
+<meta name="description" content="The first AI-native multi-strategy hedge fund. 60+ autonomous AI agents replace the 200-person team. Built to scale.">
+<meta name="keywords" content="AI hedge fund, multi-strategy, quantitative trading, autonomous agents, Monolith Capital">
+<meta name="author" content="Joel Tilson">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Monolith Capital Management">
+<meta property="og:description" content="The first AI-native multi-strategy hedge fund. 60+ autonomous AI agents. 7 strategies. 1 licensed allocator.">
+<meta property="og:url" content="https://monolithcapital.com">
+<meta property="og:site_name" content="Monolith Capital Management">
+<meta property="og:image" content="https://monolithcapital.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monolith Capital Management">
+<meta name="twitter:description" content="The first AI-native multi-strategy hedge fund. 60+ autonomous AI agents. 7 strategies. 1 licensed allocator.">
+<meta name="twitter:image" content="https://monolithcapital.com/og-image.png">
+
+<!-- Favicon (inline SVG monolith) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='4' width='10' height='24' rx='0.5' fill='%230a0a0a'/%3E%3C/svg%3E">
+
+<!-- Fonts: Barlow Condensed (Helvetica Bold Condensed replacement) + Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #ffffff;
+  --black: #0a0a0a;
+  --accent: #c43e2a;
+  --grey-mid: #717171;
+  --grey-light: #b0b0b0;
+  --grey-rule: #e0e0e0;
+  --grey-rule-dark: #222222;
+  --font-display: 'Barlow Condensed', 'Helvetica Neue', 'Helvetica', Arial, sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══ LAYOUT ═══ */
+
+.section {
+  padding: 96px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.section--dark { background: var(--black); color: var(--white); }
+.section--light { background: var(--white); color: var(--black); }
+.section__inner { max-width: 1100px; margin: 0 auto; }
+
+/* ═══ 3D MONOLITH LOGO ═══ */
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 48px 48px 0;
+}
+
+.logo-row__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.monolith-3d {
+  width: 28px;
+  height: 64px;
+  position: relative;
+  flex-shrink: 0;
+  perspective: 200px;
+}
+
+.monolith-3d__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(-12deg) rotateX(2deg);
+}
+
+.monolith-3d__front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #111111;
+  border: 1px solid #2a2a2a;
+}
+
+.monolith-3d__right {
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  right: -9px;
+  top: -2px;
+  background: linear-gradient(to right, #1a1a1a, #0d0d0d);
+  transform: skewY(-6deg);
+  border-right: 1px solid #222;
+  border-top: 1px solid #222;
+}
+
+.monolith-3d__top {
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  top: -7px;
+  left: 1px;
+  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+  transform: skewX(-20deg);
+  border-top: 1px solid #333;
+}
+
+.monolith-3d__shadow {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 6px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.18) 0%, transparent 70%);
+}
+
+/* Logo text — Barlow Condensed for display */
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+.logo-text__sub {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  margin-top: 6px;
+}
+
+/* ═══ HEADER BAR ═══ */
+
+.info-bar {
+  padding: 24px 48px 0;
+  max-width: 1196px;
+  margin: 0 auto;
+}
+
+.info-bar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--grey-rule);
+}
+
+.info-bar__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-bar__label {
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey-light);
+}
+
+.info-bar__value {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--black);
+  letter-spacing: -0.01em;
+}
+
+/* ═══ HERO ═══ */
+
+.hero {
+  padding: 64px 48px 96px;
+  background: var(--white);
+}
+
+.hero__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 7.5vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  max-width: 950px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.hero__headline em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero__thesis {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--grey-mid);
+  max-width: 640px;
+}
+
+.hero__thesis strong {
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* ═══ STATS ═══ */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.stat__number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 6.5vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+
+.stat__label {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--grey-mid);
+  max-width: 240px;
+}
+
+/* ═══ STRATEGY OVERVIEW ═══ */
+
+.strategy__lead {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+  max-width: 800px;
+  text-transform: uppercase;
+}
+
+.pod-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 40px;
+}
+
+.pod-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--grey-rule-dark);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  position: relative;
+  cursor: default;
+}
+
+.pod-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.pod-item:hover::after { width: 100%; }
+
+.pod-item:nth-child(odd) { padding-right: 40px; }
+.pod-item:nth-child(even) { padding-left: 40px; }
+
+.pod__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0;
+  color: var(--white);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.pod__strategy {
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.pod--shadow { border-bottom: none; }
+.pod--shadow .pod__name {
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.strategy__note {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.4);
+  max-width: 580px;
+}
+
+/* ═══ THE EDGE ═══ */
+
+.edge__lead {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(30px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;
+  max-width: 850px;
+  text-transform: uppercase;
+}
+
+.edge__body {
+  font-size: 18px;
+  line-height: 1.75;
+  max-width: 620px;
+  color: var(--grey-mid);
+}
+
+.edge__body strong {
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* ═══ STRUCTURE / TERMS ═══ */
+
+.structure__headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+  text-transform: uppercase;
+}
+
+.terms-table {
+  width: 100%;
+  max-width: 700px;
+  border-collapse: collapse;
+}
+
+.terms-table tr { border-bottom: 1px solid var(--grey-rule-dark); }
+
+.terms-table td {
+  padding: 16px 0;
+  font-size: 16px;
+  vertical-align: baseline;
+}
+
+.terms-table td:first-child {
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  width: 200px;
+  padding-right: 32px;
+}
+
+.terms-table td:last-child { color: var(--white); font-weight: 400; }
+
+.terms--highlight {
+  font-family: var(--font-display);
+  font-weight: 900 !important;
+  font-size: 22px !important;
+  color: var(--accent) !important;
+}
+
+.terms__note {
+  margin-top: 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.35);
+  max-width: 540px;
+}
+
+/* ═══ FOUNDER ═══ */
+
+.founder__name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(26px, 3.5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.founder__title {
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  margin-bottom: 24px;
+}
+
+.founder__creds {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--grey-mid);
+  max-width: 520px;
+}
+
+.founder__creds strong { color: var(--black); font-weight: 700; }
+
+/* ═══ SECTION LABELS ═══ */
+
+.section-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.section-label--dark { color: rgba(255, 255, 255, 0.25); }
+.section-label--light { color: var(--grey-mid); }
+
+/* ═══ FOOTER ═══ */
+
+.footer {
+  padding: 40px 48px;
+  background: var(--black);
+  text-align: center;
+}
+
+.footer__inner { max-width: 1100px; margin: 0 auto; }
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.footer__legal {
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.2);
+  max-width: 400px;
+  margin: 0 auto 10px;
+}
+
+.footer__contact {
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.04em;
+}
+
+/* ═══ ANIMATIONS ═══ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal--d1 { transition-delay: 0.1s; }
+.reveal--d2 { transition-delay: 0.2s; }
+.reveal--d3 { transition-delay: 0.3s; }
+
+/* ═══ RESPONSIVE ═══ */
+
+@media (max-width: 768px) {
+  .section { padding: 64px 24px; }
+  .logo-row { padding: 32px 24px 0; }
+  .info-bar { padding: 20px 24px 0; }
+  .hero { padding: 48px 24px 64px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pod-grid { grid-template-columns: 1fr; }
+  .pod-item:nth-child(odd),
+  .pod-item:nth-child(even) { padding-left: 0; padding-right: 0; }
+  .terms-table td:first-child { width: 130px; font-size: 11px; }
+  .terms--highlight { font-size: 18px !important; }
+  .footer { padding: 32px 24px; }
+  .info-bar__inner { gap: 20px; }
+}
+
+@media (max-width: 480px) {
+  .logo-text__name { font-size: 32px; }
+  .hero__headline { font-size: 36px; }
+  .edge__lead, .strategy__lead { font-size: 26px; }
+  .stat__number { font-size: 44px; }
+  .section { padding: 48px 18px; }
+}
+
+/* ═══ PRINT ═══ */
+
+@media print {
+  .section--dark { background: #fff; color: #111; }
+  .section--dark .strategy__lead,
+  .section--dark .structure__headline,
+  .section--dark .pod__name { color: #111; }
+  .section--dark .pod__strategy,
+  .section--dark .strategy__note { color: #555; }
+  .section--dark .terms-table td:first-child { color: #666; }
+  .section--dark .terms-table td:last-child { color: #111; }
+  .section--dark .terms--highlight { color: #111 !important; font-weight: 700; }
+  .section--dark .pod-item,
+  .section--dark .terms-table tr { border-bottom-color: #ddd; }
+  .footer { background: #fff; }
+  .footer__brand { color: #111; }
+  .footer__legal { color: #666; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .section { padding: 32px 20px; break-inside: avoid; }
+  .hero { padding: 24px 20px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGO ═══ -->
+<div class="logo-row">
+  <div class="logo-row__inner">
+    <div class="monolith-3d">
+      <div class="monolith-3d__body">
+        <div class="monolith-3d__top"></div>
+        <div class="monolith-3d__front"></div>
+        <div class="monolith-3d__right"></div>
+      </div>
+      <div class="monolith-3d__shadow"></div>
+    </div>
+    <div class="logo-text">
+      <div class="logo-text__name">Monolith</div>
+      <div class="logo-text__sub">Capital Management</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ INFO BAR ═══ -->
+<div class="info-bar">
+  <div class="info-bar__inner">
+    <div class="info-bar__item">
+      <span class="info-bar__label">Strategy</span>
+      <span class="info-bar__value">Multi-Strategy, AI-Native</span>
+    </div>
+    <div class="info-bar__item">
+      <span class="info-bar__label">AUM</span>
+      <span class="info-bar__value">$1M (Paper Trading)</span>
+    </div>
+    <div class="info-bar__item">
+      <span class="info-bar__label">Inception</span>
+      <span class="info-bar__value">2026</span>
+    </div>
+    <div class="info-bar__item">
+      <span class="info-bar__label">Contact</span>
+      <span class="info-bar__value">Joel Tilson, Founder &amp; CIO</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO / THESIS ═══ -->
+<section class="hero">
+  <div class="hero__inner">
+    <h1 class="hero__headline reveal">
+      The first AI-native<br>
+      multi-strategy<br>
+      hedge fund.<br>
+      <em>Built to scale.</em>
+    </h1>
+    <p class="hero__thesis reveal reveal--d1">
+      Monolith Capital replaces the 200-person team that runs a traditional multi-strategy fund with <strong>60+ autonomous AI agents</strong> — operating at 1/50th the cost, 24/7, across 7 independent strategies. One licensed allocator at the apex. The coordination cost eliminated. <strong>The intelligence multiplied.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ═══ THE EDGE ═══ -->
+<section class="section section--dark">
+  <div class="section__inner">
+    <div class="section-label section-label--dark reveal">The Edge</div>
+    <h2 class="strategy__lead reveal reveal--d1" style="color: var(--white);">
+      We don't replace human judgment. We replace human coordination cost.
+    </h2>
+    <p class="strategy__note reveal reveal--d2" style="color: rgba(255,255,255,0.55); font-size: 17px; max-width: 620px; line-height: 1.75;">
+      60+ AI agents running 24/7 surveillance and analysis. $0.10 per complete analysis cycle. Self-improving skills files that encode every lesson from every trade. Attribution-driven learning loops that recalibrate analyst accuracy in real time. <strong style="color: var(--white);">The system gets smarter every day — automatically.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ═══ THE NUMBERS ═══ -->
+<section class="section section--light">
+  <div class="section__inner">
+    <div class="section-label section-label--light reveal">The Numbers</div>
+    <div class="stats-grid">
+      <div class="reveal reveal--d1">
+        <div class="stat__number">$0.10</div>
+        <div class="stat__label">Cost per full analysis cycle — four analysts plus one portfolio manager</div>
+      </div>
+      <div class="reveal reveal--d2">
+        <div class="stat__number">$1.1M</div>
+        <div class="stat__label">Annual operating cost versus $50M+ at a traditional multi-strategy fund</div>
+      </div>
+      <div class="reveal reveal--d3">
+        <div class="stat__number">143</div>
+        <div class="stat__label">Tickers under 24/7 autonomous surveillance by the Watchtower system</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STRATEGY OVERVIEW ═══ -->
+<section class="section section--dark">
+  <div class="section__inner">
+    <div class="section-label section-label--dark reveal">Strategy Overview</div>
+    <h2 class="strategy__lead reveal reveal--d1">7 live pods.<br>7 shadow pods.<br>Systematic risk overlay.</h2>
+    <div class="pod-grid">
+      <div class="pod-item reveal">
+        <span class="pod__name">Penelope</span>
+        <span class="pod__strategy">Long/Short Equity</span>
+      </div>
+      <div class="pod-item reveal">
+        <span class="pod__name">Peter</span>
+        <span class="pod__strategy">Event-Driven</span>
+      </div>
+      <div class="pod-item reveal">
+        <span class="pod__name">Rosemary</span>
+        <span class="pod__strategy">Systematic Quant</span>
+      </div>
+      <div class="pod-item reveal">
+        <span class="pod__name">Matthew</span>
+        <span class="pod__strategy">Credit &amp; Fixed Income</span>
+      </div>
+      <div class="pod-item reveal">
+        <span class="pod__name">Callum</span>
+        <span class="pod__strategy">Global Macro</span>
+      </div>
+      <div class="pod-item reveal">
+        <span class="pod__name">John</span>
+        <span class="pod__strategy">Tech Specialist</span>
+      </div>
+      <div class="pod-item reveal">
+        <span class="pod__name">Cormac</span>
+        <span class="pod__strategy">Options &amp; Volatility</span>
+      </div>
+      <div class="pod-item pod--shadow reveal">
+        <span class="pod__name">+ 8 shadow pods in development</span>
+      </div>
+    </div>
+    <p class="strategy__note reveal">Each pod runs 4 specialist AI analysts + 1 AI portfolio manager. All pods share a unified risk overlay and report to a single CIO synthesis layer.</p>
+  </div>
+</section>
+
+<!-- ═══ FUND TERMS ═══ -->
+<section class="section section--dark" style="padding-top: 0;">
+  <div class="section__inner">
+    <div class="section-label section-label--dark reveal">Fund Terms</div>
+    <h2 class="structure__headline reveal reveal--d1" style="color: var(--white);">Aligned incentives.<br>No management fee.</h2>
+    <table class="terms-table reveal reveal--d2">
+      <tr>
+        <td>Management Fee</td>
+        <td class="terms--highlight">0%</td>
+      </tr>
+      <tr>
+        <td>Performance Fee</td>
+        <td class="terms--highlight">35%</td>
+      </tr>
+      <tr>
+        <td>High-Water Mark</td>
+        <td>Yes — perpetual</td>
+      </tr>
+      <tr>
+        <td>Pass-Through</td>
+        <td>~$1.1M annually (includes $1M founder salary)</td>
+      </tr>
+      <tr>
+        <td>Lock-Up</td>
+        <td>1 year initial, quarterly redemptions</td>
+      </tr>
+      <tr>
+        <td>Minimum Investment</td>
+        <td>$250,000</td>
+      </tr>
+    </table>
+    <p class="terms__note reveal reveal--d3">Zero management fee is only viable because AI costs $1,500/month, not $50M/year. We only make money when our LPs make money.</p>
+  </div>
+</section>
+
+<!-- ═══ THE ALLOCATOR ═══ -->
+<section class="section section--dark" style="padding-top: 0;">
+  <div class="section__inner">
+    <div class="section-label section-label--dark reveal">The Allocator</div>
+    <h2 class="founder__name reveal reveal--d1" style="color: var(--white);">Joel Tilson</h2>
+    <div class="founder__title reveal reveal--d1" style="color: rgba(255,255,255,0.4);">Founder &amp; Chief Investment Officer</div>
+    <p class="founder__creds reveal reveal--d2" style="color: rgba(255,255,255,0.55);">
+      <strong style="color: var(--white);">Series 7 | Series 65</strong><br>
+      10+ years across Nationwide, JPMorgan Asset Management, JPMorgan Wealth Management, Cetera, and SigFig. Built inside the industry he's disrupting — with direct experience in institutional wealth management workflows and their inefficiencies.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">Monolith Capital Management</div>
+    <p class="footer__legal">
+      Track record accumulating. Accredited investors only.<br>
+      This is not an offer to sell securities.
+    </p>
+    <div class="footer__contact">contact@monolithcapital.com</div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+});
+</script>
+
+</body>
+</html>
